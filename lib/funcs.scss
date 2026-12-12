@@ -1,0 +1,22 @@
+@use "sass:list";
+
+@function str-join($list, $separator: ", ") {
+	$result: "";
+	@for $i from 1 through list.length($list) {
+		$item: list.nth($list, $i);
+		$result: $result + $item;
+
+		@if $i < list.length($list) {
+			$result: $result + $separator;
+		}
+	}
+	@return $result;
+}
+
+// 9987, 3073, 79
+$seed: 3071;
+// https://codepen.io/Sphinxxxx/pen/Gpmmye
+@function getRandom($max: 1) {
+	$seed: ($seed * 9301 + 49297) % 233280 !global;
+	@return calc($seed / 233280) * $max;
+}

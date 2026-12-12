@@ -1,0 +1,288 @@
+@use "sass:string";
+@use "sass:color";
+@use "sass:math";
+@use "sass:list";
+@use 'lib/funcs';
+
+// We don't currently allow the CSS property inset -- please notify Support if you think this is an error.
+// We don't currently allow the CSS property pointer-events -- please notify Support if you think this is an error.
+// We don't allow the @font-face feature.
+// We don't currently allow the CSS property src -- please notify Support if you think this is an error.
+// We don't currently allow the CSS property clip-path -- please notify Support if you think this is an error.
+
+
+$hallu-blur: 10px;
+$hallu-opacity: 1;
+.hallucination {
+    text-shadow:
+        -2px 0 $hallu-blur rgba(#00ffff, $hallu-opacity),
+        2px 5px $hallu-blur rgba(#ff00ff, 0.75),
+        0 0 $hallu-blur rgba(#ffff00, $hallu-opacity),
+        2px 2px 2px rgba(#000000, 0.5);
+}
+// "Codename Coder Free 4F", "codenamecoderfree4f", 
+$hud-blur: 10px;
+$hud-scan-intensity: 0.1;
+.hud {
+    font-family: 'Lucida Console', Monaco, 'Courier New', monospace;
+    font-size: smaller;
+    font-weight: bold;
+    color: white;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    padding-left: 1em;
+    padding-right: 1em;
+    background-color: #191A1B;
+    text-shadow:
+        0 0 $hud-blur rgba(white, 1);
+    position: relative;
+    overflow: hidden;
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: inherit;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(black, $hud-scan-intensity) 0,
+            rgba(black, $hud-scan-intensity) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+    }
+    .ombre {
+        $ombres: (
+            purple-yellow: (blueviolet, yellow)
+        );
+        @each $name, $cols in $ombres {
+            &.#{$name} {
+                background: linear-gradient(list.nth($cols, 1), list.nth($cols, 2));
+                background-clip: text;
+                color: transparent;
+                text-shadow:
+                    0 0 $hud-blur*2 rgba(color.mix(list.nth($cols, 1), list.nth($cols, 2)), 1);
+                // filter: brightness(1);
+            }
+        }
+        // &.purple-yellow {
+        //     $col1, $col2: blueviolet, yellow;
+        //     background: linear-gradient(blueviolet, yellow);
+        //     background-clip: text;
+        //     color: transparent;
+        //     text-shadow:
+        //         0 0 20px rgba(color.mix(blueviolet, yellow), 1);
+        //     filter: brightness(1.5);
+        // }
+    }
+}
+
+.aberration {
+    text-shadow: -2px 0 #ff2a6d, 2px 0 #00e5ff;
+    * {
+        text-shadow: inherit !important;
+    }
+}
+
+@mixin colors {
+    .white {
+        color: white;
+        text-shadow:
+            0 0 $hud-blur rgba(white, 1);
+    }
+    .yellow {
+        color: yellow;
+        text-shadow:
+            0 0 $hud-blur rgba(yellow, 1);
+    }
+    .purple {
+        color: blueviolet;
+        text-shadow:
+            0 0 $hud-blur rgba(blueviolet, 1);
+    }
+    .red {
+        color: red;
+        text-shadow:
+            0 0 $hud-blur rgba(red, 1);
+    }
+    .cyan {
+        color: cyan;
+        text-shadow:
+            0 0 $hud-blur rgba(cyan, 1);
+    }
+    .green {
+        color: green;
+        text-shadow:
+            0 0 $hud-blur rgba(green, 1);
+    }
+    .blue {
+        color: blue;
+        text-shadow:
+            0 0 $hud-blur rgba(blue, 1);
+    }
+    .pink {
+        color: palevioletred;
+        text-shadow:
+            0 0 $hud-blur rgba(palevioletred, 1);
+
+    }
+    .orange {
+        color: chocolate;
+        text-shadow:
+            0 0 $hud-blur rgba(chocolate, 1);
+    }
+}
+@include colors;
+
+
+.font {
+    &.large {
+        font-size: large;
+    }
+    &.small {
+        font-size: small;
+    }
+    &.smaller {
+        font-size: smaller;
+    }
+}
+
+.padding-small {
+    display: block;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+
+.spacing-small {
+    line-height: 3;
+}
+
+@mixin phone-header {
+    padding-bottom: .5em;
+    padding-top: .5em;
+    margin-left: -.5em;
+    margin-right: -.5em;
+    text-align: center;
+    display: table;
+}
+
+@mixin phone-text {
+    margin: 0 0 0.5em;
+    border-radius: 1em;
+    padding: 0.5em 1em;
+    max-width: 75%;
+    clear: both;
+    position: relative;
+}
+
+$phone-text-color: #e5e5ea;
+$phone-breply-color: #1289fe;
+$phone-greply-color: #35cb24;
+div.phone {
+    max-width: 300px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display: table;
+    margin: auto;
+    p.messagebody {
+        background-color: #FFFFFF;
+        display: table;
+        padding-left: .5em;
+        padding-right: .5em;
+        span {
+            &.header {
+                min-width: 300px;
+                background-color: #f6f6f6;
+                border-bottom: 1px solid #b2b2b2;
+                color: #000000;
+                font-weight: bold;
+                margin-bottom: -2em;
+                text-transform: capitalize;
+                @include phone-header();
+            }
+            &.time {
+                min-width: 295px;
+                color: #7B7C80;
+                font-size: .75em;
+                margin-bottom: -.5em;
+                @include phone-header();
+            }
+            &.text {
+                float: left;
+                color: #000000;
+                @include phone-text();
+                background: $phone-text-color;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: -0.5em;
+                    bottom: 0;
+                    width: 0.5em;
+                    height: 1em;
+                    border-right: 0.5em solid $phone-text-color;
+                    border-bottom-right-radius: 1em 0.5em;
+                }
+            }
+            &.breply {
+                float: right;
+                color: #FFFFFF;
+                @include phone-text();
+                background: $phone-breply-color;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    right: -0.5em;
+                    bottom: 0;
+                    width: 0.5em;
+                    height: 1em;
+                    border-left: 0.5em solid $phone-breply-color;
+                    border-bottom-left-radius: 1em 0.5em;
+                }
+            }
+            &.greply {
+                float: right;
+                color: #FFFFFF;
+                @include phone-text();
+                background: $phone-greply-color;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    right: -0.5em;
+                    bottom: 0;
+                    width: 0.5em;
+                    height: 1em;
+                    border-left: 0.5em solid $phone-greply-color;
+                    border-bottom-left-radius: 1em 0.5em;
+                }
+            }
+        }
+    }
+}
+
+.translate {
+    .l2 {
+        display: none;
+    }
+    &:hover {
+        .l1 {
+            display: none;
+        }
+        .l2 {
+            display: inline;
+        }
+    }
+}
+
+// I know this is stupid, bite me
+$blurs: 1.8, 1.6, 1.4, 1.2, 1, 0.4;
+@each $blur in $blurs {
+    $blur-sep: string.split(#{$blur}, '.');
+    .blur-#{funcs.str-join($blur-sep, '-')} {
+        filter: blur($blur + px)
+    }
+}
+
+
